@@ -1,0 +1,160 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+/* Nền toàn trang kiểu gradient xanh dương trendy */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  color: #333;
+}
+
+/* Tiêu đề chính */
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  color: #1c1c1c;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #2a77ff, #4bcffa);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Container chứa các chart */
+.chart-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 30px;
+  padding-top: 30px;
+  justify-items: center; /* căn giữa mỗi chart box */
+}
+
+/* Box biểu đồ */
+.chart-box {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* căn giữa nội dung */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tooltip {
+  position: absolute;
+  background: #ffffff;
+  color: #333;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  pointer-events: none;
+  text-align: left;
+  line-height: 1.4;
+}
+
+svg text {
+  font-family: 'Inter', sans-serif;
+}
+
+.chart-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Canvas biểu đồ */
+canvas {
+  display: block;
+  max-width: 100%;
+  height: 260px;
+  margin: 0 auto;
+}
+
+/* Tựa đề nhỏ cho từng box */
+.chart-box h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2a2a2a;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* ===== HEADER TỔNG ===== */
+.header {
+  width: 100%;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #1c1c1c;
+
+  /* nền mờ đồng bộ pastel xanh dương */
+  background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0.15));
+  backdrop-filter: blur(6px);
+
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ===== THANH NÚT CHỌN TAB Q1–Q12 ===== */
+.tab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* căn giữa các button */
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.tab button {
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1c1c;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tab button:hover {
+  background: linear-gradient(90deg, #2a77ff, #4bcffa);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tab button.active {
+  background: linear-gradient(90deg, #2a77ff, #4bcffa);
+  color: #fff;
+}
+
+/* Ẩn các tabcontent mặc định */
+.tabcontent {
+  display: none;
+  animation: fadeEffect 0.4s;
+}
+
+@keyframes fadeEffect {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}

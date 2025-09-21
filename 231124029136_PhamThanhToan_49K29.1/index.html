@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Doanh số</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* style tabs */
+    /* Nền gradient xanh pastel */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d0f0ff, #a8d8f0); /* xanh pastel */
+      min-height: 100vh;
+    }
+
+    /* Header tổng */
+    .header {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      padding: 25px 0;
+      color: #004d80;
+      background: linear-gradient(135deg, #b0e0ff, #80cfff); /* pastel đậm hơn header */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      letter-spacing: 0.5px;
+    }
+
+    /* Tab bar căn giữa và đồng bộ */
+    .tab-bar {
+      display: flex;
+      justify-content: center;   /* căn giữa các nút Q1–Q12 */
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px;
+      background: rgba(255,255,255,0.6);
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Nút tab đẹp hơn trên nền pastel */
+    .tab-bar button {
+      background: #e3f3ff;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .tab-bar button.active {
+      background: #4da3ff;
+      color: #fff;
+    }
+    .tabcontent {
+      display: none;
+      padding: 15px;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">Dashboard Bán Hàng - Tuần 7</div>
+
+  <div class="tab">
+    <button class="tablinks active" onclick="openTab(event, 'Q1')">Q1</button>
+    <button class="tablinks" onclick="openTab(event, 'Q2')">Q2</button>
+    <button class="tablinks" onclick="openTab(event, 'Q3')">Q3</button>
+    <button class="tablinks" onclick="openTab(event, 'Q4')">Q4</button>
+    <button class="tablinks" onclick="openTab(event, 'Q5')">Q5</button>
+    <button class="tablinks" onclick="openTab(event, 'Q6')">Q6</button>
+    <button class="tablinks" onclick="openTab(event, 'Q7')">Q7</button>
+    <button class="tablinks" onclick="openTab(event, 'Q8')">Q8</button>
+    <button class="tablinks" onclick="openTab(event, 'Q9')">Q9</button>
+    <button class="tablinks" onclick="openTab(event, 'Q10')">Q10</button>
+    <button class="tablinks" onclick="openTab(event, 'Q11')">Q11</button>
+    <button class="tablinks" onclick="openTab(event, 'Q12')">Q12</button>
+  </div>
+
+  <!-- Q1 -->
+  <div id="Q1" class="tabcontent" style="display:block">
+    <h1>Doanh số bán hàng theo Mặt hàng</h1>
+    <div id="Q1chart"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div id="Q2" class="tabcontent">
+    <h1>Doanh số bán hàng theo Nhóm hàng</h1>
+    <div id="Q2chart"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div id="Q3" class="tabcontent">
+    <h1>Doanh số bán hàng theo Tháng</h1>
+    <div id="Q3chart"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div id="Q4" class="tabcontent">
+    <h1>Doanh số bán hàng trung bình theo Ngày trong tuần</h1>
+    <div id="Q4chart"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div id="Q5" class="tabcontent">
+    <h1>Doanh số bán hàng trung bình theo Ngày trong tháng</h1>
+    <div id="Q5chart"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div id="Q6" class="tabcontent">
+    <h1>Doanh số bán hàng trung bình theo Khung giờ</h1>
+    <div id="Q6chart"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div id="Q7" class="tabcontent">
+    <h1>Xác suất bán hàng theo Nhóm hàng</h1>
+    <div id="Q7chart"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div id="Q8" class="tabcontent">
+    <h1>Xác suất bán hàng của Nhóm hàng theo Tháng</h1>
+    <div id="Q8chart"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div id="Q9" class="tabcontent">
+    <h1>Xác suất bán hàng của Mặt hàng theo Nhóm hàng</h1>
+    <div id="Q9chart"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div id="Q10" class="tabcontent">
+    <h1>Xác suất bán hàng của Mặt hàng theo Nhóm hàng trong từng Tháng</h1>
+    <div id="Q10chart"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div id="Q11" class="tabcontent">
+    <h1>Phân phối Lượt mua hàng</h1>
+    <div id="Q11chart"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div id="Q12" class="tabcontent">
+    <h1>Phân phối mức chi trả của Khách hàng</h1>
+    <div id="Q12chart"></div>
+  </div>
+ <script src="https://d3js.org/d3.v7.min.js"></script>
+   <script type="module">
+import { q1 } from './Q1.js'; // import hàm q1
+import { q2 } from './Q2.js'; // import hàm q1
+import { q3 } from './Q3.js'; // import hàm q1
+import { q4 } from './Q4.js'; // import hàm q1
+import { q5 } from './Q5.js'; // import hàm q1
+import { q6 } from './Q6.js'; // import hàm q1
+import { q7 } from './Q7.js'; // import hàm q1
+import { q8 } from './Q8.js'; // import hàm q1
+import { q9 } from './Q9.js'; // import hàm q1
+import { q10 } from './Q10.js'; // import hàm q1
+import { q11 } from './Q11.js'; // import hàm q1
+import { q12 } from './Q12.js'; // import hàm q1
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  fetch('./output.json')
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+      return res.json();
+    })
+    .then(data => {
+      console.log('Dữ liệu fetch xong:', data);
+      q1(data); // gọi q1 và truyền data vào
+      q2(data);
+      q3(data);
+      q4(data);
+      q5(data);
+      q6(data);
+      q7(data);
+      q8(data);
+      q9(data);
+      q10(data);
+      q11(data);
+      q12(data);
+    })
+    .catch(err => console.error('Lỗi tải JSON:', err));
+});
+</script>
+
+
+  <!-- <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="data.js"></script>
+  <script src="Q1.js"></script>
+  <script src="Q2.js"></script>
+  <script src="Q3.js"></script>
+  <script src="Q4.js"></script>
+  <script src="Q5.js"></script>
+  <script src="Q6.js"></script>
+  <script src="Q7.js"></script>
+  <script src="Q8.js"></script>
+  <script src="Q9.js"></script>
+  <script src="Q10.js"></script>
+  <script src="Q11.js"></script>
+  <script src="Q12.js"></script> -->
+
+  <script>
+    function openTab(evt, tabName) {
+      // Ẩn tất cả tabcontent
+      document.querySelectorAll(".tabcontent").forEach(tc => tc.style.display = "none");
+      // Bỏ active các nút
+      document.querySelectorAll(".tablinks").forEach(btn => btn.classList.remove("active"));
+      // Hiện tab được chọn + active nút
+      document.getElementById(tabName).style.display = "block";
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+</body>
+</html>
